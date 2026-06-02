@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>迎检演练系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+            background-color: #f0f2f5;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 20px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .main-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #eee;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        /* 选择界面 */
+        .selection-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .btn-start {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* 问答界面 */
+        .drill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .drill-info {
+            display: flex;
+            gap: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .progress-container {
+            margin-bottom: 25px;
+        }
+
+        .progress-bar-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: #666;
+            min-width: 60px;
+        }
+
+        .question-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .question-category {
+            background: #f5f5f5;
+            color: #666;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .question-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .answer-area {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            min-height: 120px;
+        }
+
+        .answer-area:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .answer-hint {
+            font-size: 12px;
+            color: #999;
+            margin-top: 8px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-submit {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .btn-hint {
+            padding: 12px 20px;
+            background: #f5f5f5;
+            color: #666;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* 报告界面 */
+        .report-header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .report-header h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .total-score-display {
+            font-size: 60px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .total-score-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .report-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 20px 25px;
+            background: #f8f9fa;
+        }
+
+        .summary-item {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .summary-item .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .summary-item .label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* 隐藏状态 */
+        .hidden {
+            display: none;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .selection-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .report-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* 打印样式 */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .header, .btn-group, .btn-hint {
+                display: none;
+            }
+
+            .card {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>迎检演练系统</h1>
+        <div class="header-actions">
+            <button class="btn btn-secondary" onclick="showHome()">返回首页</button>
+            <button class="btn btn-secondary" onclick="printReport()">打印报告</button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- 选择界面 -->
+        <div id="selection-view" class="card">
+            <div class="card-header">选择演练配置</div>
+            <div class="card-body">
+                <div class="selection-grid">
+                    <div class="form-group">
+                        <label class="form-label">科室</label>
+                        <select id="department-select" class="form-select">
+                            <option value="">请选择科室</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">检查类别</label>
+                        <select id="category-select" class="form-select">
+                            <option value="">请选择类别</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">被检人员姓名</label>
+                        <input type="text" id="examinee-input" class="form-input" placeholder="请输入姓名">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">问题数量</label>
+                        <select id="question-count-select" class="form-select">
+                            <option value="5">5题</option>
+                            <option value="10" selected>10题</option>
+                            <option value="15">15题</option>
+                            <option value="20">20题</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-start" onclick="startDrill()">开始演练</button>
+            </div>
+        </div>
+
+        <!-- 问答界面 -->
+        <div id="drill-view" class="card hidden">
+            <div class="card-header">演练问答</div>
+            <div class="card-body">
+                <div class="drill-header">
+                    <div class="drill-info">
+                        <span id="drill-department"></span>
+                        <span id="drill-category"></span>
+                    </div>
+                    <div class="drill-info">
+                        <span id="drill-time">已用时: 0分</span>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-bar-fill" style="width: 0%"></div>
+                        </div>
+                        <span id="progress-text" class="progress-text">0/10</span>
+                    </div>
+                </div>
+
+                <div id="question-container" class="question-card">
+                    <div class="question-meta">
+                        <span id="question-number" class="question-number">第 1 题</span>
+                        <span id="question-category" class="question-category">医疗质量</span>
+                    </div>
+                    <div id="question-text" class="question-text"></div>
+                    <textarea id="answer-input" class="answer-area" placeholder="请输入您的回答..."></textarea>
+                    <div class="answer-hint">提示：尽量覆盖要点，使用规范表述</div>
+                    <div class="btn-group">
+                        <button class="btn-hint" onclick="showHint()">查看提示</button>
+                        <button class="btn-submit" onclick="submitAnswer()">提交回答</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 报告界面 -->
+        <div id="report-view" class="card hidden">
+            <div class="report-header">
+                <h2>演练报告</h2>
+                <div id="report-department" class="total-score-label"></div>
+                <div id="report-score" class="total-score-display">85</div>
+                <div class="total-score-label">综合得分</div>
+            </div>
+            <div class="report-summary">
+                <div class="summary-item">
+                    <div id="knowledge-score" class="value">85</div>
+                    <div class="label">专业知识</div>
+                </div>
+                <div class="summary-item">
+                    <div id="process-score" class="value">80</div>
+                    <div class="label">制度流程</div>
+                </div>
+                <div class="summary-item">
+                    <div id="emergency-score" class="value">90</div>
+                    <div class="label">应急处理</div>
+                </div>
+                <div class="summary-item">
+                    <div id="informed-score" class="value">85</div>
+                    <div class="label">知情告知</div>
+                </div>
+                <div class="summary-item">
+                    <div id="compliance-score" class="value">88</div>
+                    <div class="label">合规表述</div>
+                </div>
+                <div class="summary-item">
+                    <div id="coverage-rate" class="value">85%</div>
+                    <div class="label">要点覆盖率</div>
+                </div>
+            </div>
+            <div id="report-questions" class="card-body"></div>
+        </div>
+    </div>
+
+    <script>
+        // 全局状态
+        let currentSession = null;
+        let currentQuestionIndex = 0;
+        let startTime = null;
+        let timerInterval = null;
+        let questions = [];
+        let currentHintShown = false;
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadDepartments();
+            await loadCategories();
+        });
+
+        // 加载科室列表
+        async function loadDepartments() {
+            try {
+                const response = await fetch('/api/departments');
+                const data = await response.json();
+                const select = document.getElementById('department-select');
+                data.departments.forEach(dept => {
+                    const option = document.createElement('option');
+                    option.value = dept;
+                    option.textContent = dept;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('加载科室失败:', error);
+                // 使用默认科室
+                const select = document.getElementById('department-select');
+                const defaultDepts = ['内科', '外科', '儿科', '妇产科', '急诊科', 'ICU', '手术室', '门诊'];
+                defaultDepts.forEach(dept => {
+                    const option = document.createElement('option');
+                    option.value = dept;
+                    option.textContent = dept;
+                    select.appendChild(option);
+                });
+            }
+        }
+
+        // 加载检查类别
+        async function loadCategories() {
+            try {
+                const response = await fetch('/api/categories');
+                const data = await response.json();
+                const select = document.getElementById('category-select');
+                data.categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat;
+                    option.textContent = cat;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('加载类别失败:', error);
+                // 使用默认类别
+                const select = document.getElementById('category-select');
+                const defaultCats = ['医疗质量', '护理管理', '药事管理', '院感防控', '临床路径', '病案管理'];
+                defaultCats.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat;
+                    option.textContent = cat;
+                    select.appendChild(option);
+                });
+            }
+        }
+
+        // 开始演练
+        async function startDrill() {
+            const department = document.getElementById('department-select').value;
+            const category = document.getElementById('category-select').value;
+            const examinee = document.getElementById('examinee-input').value;
+            const questionCount = document.getElementById('question-count-select').value;
+
+            if (!department || !category) {
+                alert('请选择科室和检查类别');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/drill/start', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ department, category, examinee, question_count: parseInt(questionCount) })
+                });
+                const data = await response.json();
+                currentSession = data.session_id;
+                questions = data.questions;
+                currentQuestionIndex = 0;
+                startTime = Date.now();
+
+                // 启动计时器
+                timerInterval = setInterval(updateTimer, 1000);
+
+                showDrillView();
+                displayQuestion();
+            } catch (error) {
+                console.error('开始演练失败:', error);
+                alert('开始演练失败，请检查服务器是否运行');
+            }
+        }
+
+        // 显示问答界面
+        function showDrillView() {
+            document.getElementById('selection-view').classList.add('hidden');
+            document.getElementById('drill-view').classList.remove('hidden');
+            document.getElementById('report-view').classList.add('hidden');
+
+            document.getElementById('drill-department').textContent = document.getElementById('department-select').value;
+            document.getElementById('drill-category').textContent = document.getElementById('category-select').value;
+        }
+
+        // 显示题目
+        function displayQuestion() {
+            if (currentQuestionIndex >= questions.length) {
+                finishDrill();
+                return;
+            }
+
+            const q = questions[currentQuestionIndex];
+            document.getElementById('question-number').textContent = `第 ${currentQuestionIndex + 1} 题`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.text;
+            document.getElementById('answer-input').value = '';
+            currentHintShown = false;
+
+            // 更新进度
+            const progress = ((currentQuestionIndex) / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = `${progress}%`;
+            document.getElementById('progress-text').textContent = `${currentQuestionIndex + 1}/${questions.length}`;
+        }
+
+        // 提交回答
+        async function submitAnswer() {
+            const answer = document.getElementById('answer-input').value.trim();
+            if (!answer) {
+                alert('请输入回答');
+                return;
+            }
+
+            const question = questions[currentQuestionIndex];
+
+            try {
+                await fetch('/api/drill/answer', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        session_id: currentSession,
+                        question_id: question.id,
+                        answer: answer
+                    })
+                });
+            } catch (error) {
+                console.error('提交回答失败:', error);
+            }
+
+            currentQuestionIndex++;
+            displayQuestion();
+        }
+
+        // 显示提示
+        function showHint() {
+            if (currentHintShown) return;
+            currentHintShown = true;
+
+            const question = questions[currentQuestionIndex];
+            const hintArea = document.createElement('div');
+            hintArea.className = 'answer-hint';
+            hintArea.style.color = '#e65100';
+            hintArea.style.marginTop = '10px';
+            hintArea.textContent = `提示: ${question.hint || question.standard_points.join('；')}`;
+            document.getElementById('answer-input').parentNode.appendChild(hintArea);
+        }
+
+        // 更新计时器
+        function updateTimer() {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            document.getElementById('drill-time').textContent = `已用时: ${minutes}分`;
+        }
+
+        // 完成演练
+        async function finishDrill() {
+            clearInterval(timerInterval);
+
+            try {
+                const response = await fetch('/api/drill/report', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ session_id: currentSession })
+                });
+                const report = await response.json();
+                displayReport(report);
+            } catch (error) {
+                console.error('生成报告失败:', error);
+                alert('生成报告失败');
+            }
+        }
+
+        // 显示报告
+        function displayReport(report) {
+            document.getElementById('selection-view').classList.add('hidden');
+            document.getElementById('drill-view').classList.add('hidden');
+            document.getElementById('report-view').classList.remove('hidden');
+
+            document.getElementById('report-department').textContent = report.department + ' | ' + report.examinee;
+            document.getElementById('report-score').textContent = report.total_score;
+            document.getElementById('knowledge-score').textContent = report.knowledge_score;
+            document.getElementById('process-score').textContent = report.process_score;
+            document.getElementById('emergency-score').textContent = report.emergency_score;
+            document.getElementById('informed-score').textContent = report.informed_score;
+            document.getElementById('compliance-score').textContent = report.compliance_score;
+            document.getElementById('coverage-rate').textContent = report.coverage_rate + '%';
+
+            // 生成问题详情
+            const questionsHtml = report.questions.map((q, i) => `
+                <div class="question-card" style="margin-bottom: 15px;">
+                    <div class="question-meta">
+                        <span class="question-number">第 ${i + 1} 题</span>
+                        <span class="question-category">${q.category}</span>
+                    </div>
+                    <div class="question-text">${q.text}</div>
+                    <div style="background: #f5f5f5; padding: 10px 15px; border-radius: 8px; margin-bottom: 10px;">
+                        <div style="font-size: 12px; color: #666; margin-bottom: 5px;">您的回答:</div>
+                        <div style="color: #333;">${q.user_answer}</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div style="background: #e8f5e9; padding: 10px 15px; border-radius: 8px;">
+                            <div style="font-size: 12px; color: #2e7d32; margin-bottom: 5px;">标准要点:</div>
+                            <div style="font-size: 13px;">${q.standard_points.join('；')}</div>
+                        </div>
+                        <div style="background: #fff3e0; padding: 10px 15px; border-radius: 8px;">
+                            <div style="font-size: 12px; color: #e65100; margin-bottom: 5px;">您的要点:</div>
+                            <div style="font-size: 13px;">${q.user_points.join('；')}</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 10px; text-align: right; color: #4caf50; font-weight: bold;">
+                        得分: ${q.score} / ${q.max_score}
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('report-questions').innerHTML = questionsHtml;
+        }
+
+        // 返回首页
+        function showHome() {
+            clearInterval(timerInterval);
+            currentSession = null;
+            currentQuestionIndex = 0;
+            questions = [];
+
+            document.getElementById('selection-view').classList.remove('hidden');
+            document.getElementById('drill-view').classList.add('hidden');
+            document.getElementById('report-view').classList.add('hidden');
+        }
+
+        // 打印报告
+        function printReport() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

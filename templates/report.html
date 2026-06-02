@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>迎检演练报告</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .info-section {
+            padding: 25px 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #666;
+            width: 100px;
+            flex-shrink: 0;
+        }
+
+        .info-value {
+            color: #333;
+        }
+
+        .score-section {
+            padding: 25px 30px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eee;
+        }
+
+        .score-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .total-score {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .total-score .number {
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .total-score .label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .score-breakdown {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .score-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .score-item .score {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .score-item .label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .questions-section {
+            padding: 25px 30px;
+        }
+
+        .question-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .question-header {
+            background-color: #f5f5f5;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .question-number {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .question-category {
+            font-size: 12px;
+            color: #666;
+            background: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+        }
+
+        .question-content {
+            padding: 20px;
+        }
+
+        .question-text {
+            font-size: 16px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .answer-section {
+            background-color: #f8f9fa;
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .answer-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .answer-text {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .answer-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .answer-column {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .answer-column .column-title {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .answer-column.standard .column-title {
+            border-bottom-color: #4caf50;
+        }
+
+        .answer-column.user .column-title {
+            border-bottom-color: #ff9800;
+        }
+
+        .answer-column .points {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .answer-column .points li {
+            margin-bottom: 5px;
+        }
+
+        .question-score {
+            padding: 15px 20px;
+            background-color: #e8f5e9;
+            border-top: 1px solid #c8e6c9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .question-score .score-label {
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .question-score .score-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #4caf50;
+        }
+
+        .suggestion {
+            padding: 15px 20px;
+            background-color: #fff3e0;
+            border-top: 1px solid #ffe0b2;
+        }
+
+        .suggestion-label {
+            font-size: 12px;
+            color: #e65100;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .suggestion-text {
+            color: #333;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .footer {
+            padding: 20px 30px;
+            background-color: #f5f5f5;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+        }
+
+        .footer .timestamp {
+            margin-bottom: 5px;
+        }
+
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+
+            .header {
+                background: #667eea !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .score-breakdown {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .answer-comparison {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .question-item {
+                break-inside: avoid;
+            }
+        }
+
+        @page {
+            margin: 15mm;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>迎检演练报告</h1>
+            <div class="subtitle">Inspection Drill Report</div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">科室名称：</span>
+                    <span class="info-value">{{ department }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">检查类别：</span>
+                    <span class="info-value">{{ category }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">被检人员：</span>
+                    <span class="info-value">{{ examinee }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">演练时长：</span>
+                    <span class="info-value">{{ duration }} 分钟</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">演练日期：</span>
+                    <span class="info-value">{{ date }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">问题数量：</span>
+                    <span class="info-value">{{ total_questions }} 题</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="score-section">
+            <div class="score-title">
+                <span>&#9733;</span>
+                评分概览
+            </div>
+            <div class="total-score">
+                <div class="number">{{ total_score }}</div>
+                <div class="label">综合得分</div>
+            </div>
+            <div class="score-breakdown">
+                <div class="score-item">
+                    <div class="score">{{ knowledge_score }}</div>
+                    <div class="label">专业知识</div>
+                </div>
+                <div class="score-item">
+                    <div class="score">{{ process_score }}</div>
+                    <div class="label">制度流程</div>
+                </div>
+                <div class="score-item">
+                    <div class="score">{{ emergency_score }}</div>
+                    <div class="label">应急处理</div>
+                </div>
+                <div class="score-item">
+                    <div class="score">{{ informed_score }}</div>
+                    <div class="label">知情告知</div>
+                </div>
+                <div class="score-item">
+                    <div class="score">{{ compliance_score }}</div>
+                    <div class="label">合规表述</div>
+                </div>
+                <div class="score-item">
+                    <div class="score">{{ coverage_rate }}%</div>
+                    <div class="label">要点覆盖率</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="questions-section">
+            <div class="score-title">
+                <span>&#9776;</span>
+                问题与回答详情
+            </div>
+
+            {% for question in questions %}
+            <div class="question-item">
+                <div class="question-header">
+                    <span class="question-number">第 {{ question.number }} 题</span>
+                    <span class="question-category">{{ question.category }}</span>
+                </div>
+                <div class="question-content">
+                    <div class="question-text">{{ question.text }}</div>
+                    <div class="answer-section">
+                        <div class="answer-label">您的回答：</div>
+                        <div class="answer-text">{{ question.user_answer }}</div>
+                    </div>
+                    <div class="answer-comparison">
+                        <div class="answer-column standard">
+                            <div class="column-title">标准要点</div>
+                            <ul class="points">
+                                {% for point in question.standard_points %}
+                                <li>{{ point }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="answer-column user">
+                            <div class="column-title">您的要点</div>
+                            <ul class="points">
+                                {% for point in question.user_points %}
+                                <li>{{ point }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-score">
+                    <span class="score-label">本题得分</span>
+                    <span class="score-value">{{ question.score }} / {{ question.max_score }}</span>
+                </div>
+                {% if question.suggestion %}
+                <div class="suggestion">
+                    <div class="suggestion-label">提升建议</div>
+                    <div class="suggestion-text">{{ question.suggestion }}</div>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="footer">
+            <div class="timestamp">生成时间：{{ generated_at }}</div>
+            <div>迎检演练话术生成器 | Inspection Drill Simulator</div>
+        </div>
+    </div>
+</body>
+</html>
